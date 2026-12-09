@@ -266,9 +266,7 @@ async function gemini(schema, prompt, data) {
             responseJsonSchema: providerSchema(
                 z.toJSONSchema(schema)
             ),
-            thinkingConfig: {
-                thinkingBudget: 0
-            }
+            ...(model.startsWith('gemini-2.5') ? { thinkingConfig: { thinkingBudget: 0 } } : { thinkingConfig: { thinkingLevel: 'minimal' } })
         }
     }
 
