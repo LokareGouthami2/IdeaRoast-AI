@@ -288,7 +288,7 @@ async function gemini(schema, prompt, data) {
 
                 body: JSON.stringify(body),
 
-                signal: AbortSignal.timeout(45_000)
+                signal: AbortSignal.timeout(100_000)
             }
         )
 
@@ -413,7 +413,7 @@ app.post('/api/evaluate', aiLimit, async (req, res) => {
 
             result = await gemini(
                 panel,
-                'Normalize the idea first. Evaluate independently in expert order. Then synthesize. ' +
+                'Normalize the idea first. Evaluate independently in expert order. Then synthesize. Keep each text field concise (one sentence, at most 30 words), including each report section, while including every required field. ' +
                 synthesisRules,
                 {
                     idea,
